@@ -1,0 +1,504 @@
+/*
+    Magic Signs - style.css
+    ---
+    1. Global Styles
+    2. Header & Navigation
+    3. Hero Section
+    4. About Section
+    5. Services Section
+    6. Contact Section
+    7. Product & Sub-Product Pages
+    8. Footer
+    9. Responsive Design (Media Queries)
+*/
+
+/* 1. Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #e8040c;
+    --secondary-color: #fafafa;
+    --text-color: #706c6c;
+    --light-bg: #fff;
+    --heading-font: 'Eurostile Extended Bold Italic', 'Microgramma Bold Extended Italic', 'Arial Narrow', sans-serif;
+    --body-font: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--text-color);
+    line-height: 1.7;
+    background-color: var(--light-bg);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    font-weight: bold;
+    font-style: italic;
+    color: var(--primary-color);
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+section {
+    padding: 5rem 0;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--light-bg);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1.5rem;
+    font-weight: bold;
+    font-family: var(--heading-font);
+    font-style: italic;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background: #c0030a;
+    transform: translateY(-3px);
+}
+
+/* 2. Header & Navigation */
+header {
+    background: var(--light-bg);
+    padding: 0.5rem 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo img {
+    height: auto;
+    width: 100%;
+    max-width: 300px;
+    max-height: 86px;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 2.5rem;
+}
+
+header nav ul li a {
+    color: var(--text-color);
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-size: 1rem;
+}
+
+header nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 30px;
+    height: 4px;
+    margin: 6px 0;
+    background: var(--text-color);
+    transition: all 0.3s ease-in-out;
+}
+
+/* 3. Hero Section */
+.hero {
+    background-color: var(--light-bg);
+    text-align: center;
+    padding: 7rem 0;
+    background-image: radial-gradient(var(--secondary-color) 2px, transparent 2px);
+    background-size: 30px 30px;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    color: var(--text-color);
+}
+
+/* 4. About Section */
+.about {
+    background-color: var(--secondary-color);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-carousel {
+    position: relative;
+    aspect-ratio: 3/ 1;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.about-carousel img,
+.product-carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.about-carousel img.active,
+.product-carousel img.active {
+    opacity: 1;
+}
+
+/* 5. Services Section */
+.services {
+    background-color: var(--light-bg);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--light-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    width: 254px;
+}
+
+.service-card a {
+    text-decoration: none;
+    color: var(--text-color);
+    display: block;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.service-card img {
+    width: 254px;
+    height: 254px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.service-card .card-content {
+    padding: 1.5rem;
+}
+
+.service-card .find-out-more {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(232, 4, 12, 0.9);
+    color: var(--light-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: var(--heading-font);
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.service-card:hover .find-out-more {
+    opacity: 1;
+}
+
+/* 6. Contact Section */
+.contact {
+    background-color: var(--secondary-color);
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: var(--body-font);
+    font-size: 1rem;
+}
+
+.contact-details h3 {
+    margin-bottom: 1.5rem;
+}
+
+.contact-details p {
+    margin-bottom: 1.5rem;
+}
+
+.map iframe {
+    border-radius: 10px;
+}
+
+/* 7. Product & Sub-Product Pages */
+.product-page {
+    padding: 4rem 0;
+}
+
+.product-page .subtitle {
+    text-align: left;
+    margin-bottom: 2rem;
+    font-size: 3rem;
+}
+
+.product-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.product-carousel {
+    flex: 1;
+    position: relative;
+    aspect-ratio: 4/ 3;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-description ul {
+    list-style-position: inside;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+}
+
+.further-information {
+    padding-top: 3rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--secondary-color);
+}
+
+.sub-products-grid, .sub-products-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.sub-product-card, .sub-product-card-link {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 300px;
+}
+
+.sub-product-card-link:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.sub-product-card img, .sub-product-card-link img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.catalogue-link {
+    margin-top: 2rem;
+}
+
+.catalogue-link a {
+    display: inline-block;
+    position: relative;
+    text-decoration: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.catalogue-link img {
+    width: 100%;
+    display: block;
+}
+
+.catalogue-link .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--light-bg);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.catalogue-link a:hover .caption {
+    opacity: 1;
+}
+
+/* 8. Footer */
+footer {
+    background: #333;
+    color: #f4f4f4;
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+/* 9. Responsive Design (Media Queries) */
+@media (max-width: 992px) {
+    .about-content, .contact-content, .product-content {
+        grid-template-columns: 1fr;
+    }
+
+    h1 { font-size: 2.8rem; }
+    h2 { font-size: 2.4rem; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    header .logo img { max-width: 250px; }
+
+    .hamburger {
+        display: block;
+        z-index: 1001;
+    }
+
+    header nav .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.5s ease-in-out;
+        backdrop-filter: blur(5px);
+    }
+
+    header nav .nav-links.active {
+        right: 0;
+    }
+
+    header nav .nav-links li {
+        margin: 2rem 0;
+    }
+
+    header nav .nav-links li a {
+        font-size: 1.5rem;
+    }
+
+    .about-carousel, .product-carousel {
+        height: 300px;
+    }
+
+    .product-page .subtitle {
+        font-size: 2.5rem;
+    }
+}
+
+    /*
+   10. Custom Overrides
+   ---
+   This section is for page-specific styles.
+*/
+
+/* 
+ * On screens wider than 992px, target the homepage grid specifically
+ * and set it to a 4-column layout. On smaller screens, it will
+ * automatically fall back to the default responsive behavior.
+*/
+@media (min-width: 992px) {
+    #homepage-services-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
